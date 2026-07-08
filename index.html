@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Marks Calculator</title>
+  <style>
+    /* CSS Variables for a modern, clean look */
+    :root {
+      --bg-color: #f3f4f6;
+      --card-bg: #ffffff;
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --text-color: #1f2937;
+      --error-color: #ef4444;
+      --border-color: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: var(--card-bg);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--primary-color);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    #error-container {
+      margin-top: 15px;
+      color: var(--error-color);
+      font-size: 0.9rem;
+    }
+
+    .error-msg {
+      margin-bottom: 5px;
+    }
+
+    #result-container {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: var(--bg-color);
+      border-radius: 8px;
+      display: none; /* Hidden by default */
+    }
+
+    #result-container h2 {
+      font-size: 1.25rem;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .result-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .result-label {
+      font-weight: 600;
+    }
+
+    .result-value {
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Marks Calculator</h1>
+    
+    <form id="student-form">
+      <div class="form-group">
+        <label for="student-name">Student Name</label>
+        <input type="text" id="student-name" placeholder="Enter student name">
+      </div>
+      
+      <div class="form-group">
+        <label for="mark1">Mark 1 (0-100)</label>
+        <input type="number" id="mark1" placeholder="Enter first mark" min="0" max="100">
+      </div>
+      
+      <div class="form-group">
+        <label for="mark2">Mark 2 (0-100)</label>
+        <input type="number" id="mark2" placeholder="Enter second mark" min="0" max="100">
+      </div>
+      
+      <div class="form-group">
+        <label for="mark3">Mark 3 (0-100)</label>
+        <input type="number" id="mark3" placeholder="Enter third mark" min="0" max="100">
+      </div>
+      
+      <button type="submit">Calculate Results</button>
+    </form>
+
+    <div id="error-container"></div>
+
+    <div id="result-container">
+      <h2>Results</h2>
+      <div class="result-row">
+        <span class="result-label">Name:</span>
+        <span class="result-value" id="res-name"></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Total Marks:</span>
+        <span class="result-value" id="res-total"></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Average:</span>
+        <span class="result-value" id="res-average"></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Grade:</span>
+        <span class="result-value" id="res-grade"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

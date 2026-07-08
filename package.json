@@ -1,0 +1,15 @@
+{
+  "name": "student-marks-calculator",
+  "version": "1.0.0",
+  "description": "A beginner-friendly JavaScript application for calculating student marks.",
+  "main": "app.js",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "jest"
+  },
+  "author": "Antigravity",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
